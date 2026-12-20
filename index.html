@@ -150,6 +150,16 @@ html:not(.js) .fab,html:not(.js) .music,html:not(.js) [data-chat-open],html:not(
 .cal-alt{margin:.75rem 0 0;font-size:.9375rem;color:var(--stone)}
 .cal-alt a{text-decoration-color:var(--ember);text-decoration-thickness:2px;text-underline-offset:4px}
 
+/* ---------- duas opções: avulsa e pacote ---------- */
+.plans{display:grid;gap:56px;margin-top:4px}
+.plan{display:flex;flex-direction:column;border-top:2px solid var(--ink);padding-top:22px;scroll-margin-top:calc(var(--nav-h) + 16px)}
+.plan-name{margin:0 0 1rem;font-stretch:78%;font-weight:720;font-size:1.5rem;line-height:1.15}
+.ref{display:block;font-size:1.25rem;color:var(--stone)}
+.plan .terms{margin-bottom:1.6rem}
+.plan .btn{align-self:flex-start}
+#cal{scroll-margin-top:calc(var(--nav-h) + 16px)}
+@media (min-width:760px){.plans{grid-template-columns:1fr 1fr;gap:0 56px}}
+
 /* ---------- quem atende ---------- */
 .who-photo{display:block;width:100%;max-width:340px;height:auto;margin:0 0 1.6rem;border-radius:2px}
 .who p{max-width:36rem}
@@ -334,8 +344,8 @@ html:not(.js) .fab,html:not(.js) .music,html:not(.js) [data-chat-open],html:not(
   <div class="wrap split">
     <h2 class="h2">Como funciona</h2>
     <ol class="steps">
-      <li><h3 class="h3">Escolha um horário</h3><p>Veja os dias e horários disponíveis na agenda, logo abaixo.</p></li>
-      <li><h3 class="h3">Reserve e efetue o pagamento</h3><p>O pagamento é feito no agendamento. A confirmação chega por <span class="nb">e-mail</span>, com o link da videochamada.</p></li>
+      <li><h3 class="h3">Escolha avulsa ou pacote</h3><p>A sessão avulsa você marca direto na agenda, logo abaixo. O pacote de 8 sessões sai mais barato por sessão.</p></li>
+      <li><h3 class="h3">Reserve e efetue o pagamento</h3><p>Na avulsa, o pagamento é feito no agendamento. No pacote, pelo Mercado Pago, e eu escrevo em até 24 horas para combinarmos o horário. A confirmação chega por <span class="nb">e-mail</span>, com o link da videochamada.</p></li>
       <li><h3 class="h3">Encontre-se com o seu horário</h3><p>Em um lugar reservado, com câmera, microfone e boa conexão. A sessão é pelo Google Meet e não é gravada.</p></li>
     </ol>
   </div>
@@ -343,12 +353,11 @@ html:not(.js) .fab,html:not(.js) .music,html:not(.js) [data-chat-open],html:not(
 
 <section class="sec sec--light" id="agendar">
   <div class="wrap">
-    <div class="split">
-      <div>
-        <h2 class="h2">Agende sua sessão</h2>
-      </div>
-      <div>
-        <!-- Preço: mude aqui e o assistente passa a responder com o valor novo -->
+    <h2 class="h2">Escolha como começar</h2>
+    <div class="plans">
+      <div class="plan" id="avulsa">
+        <h3 class="plan-name">Sessão avulsa</h3>
+        <!-- Preço da avulsa: mude aqui e o assistente passa a responder com o valor novo -->
         <p class="price"><span class="vh">De </span><s class="was" data-price-was>R$ 170</s><span class="vh"> por </span><strong class="now" data-price-now>R$ 90</strong></p>
         <p class="until" data-price-until>Valor especial até 31/12</p>
         <ul class="terms">
@@ -356,7 +365,22 @@ html:not(.js) .fab,html:not(.js) .music,html:not(.js) [data-chat-open],html:not(
           <li>Pagamento no agendamento, sem mensalidade e sem fidelidade.</li>
           <li>Cancelamento e remarcação com até 24 horas de antecedência, sem cobrança.</li>
         </ul>
+        <a class="btn" href="#cal">Escolher horário</a>
         <p class="fine">O valor vigente é sempre o exibido no agendamento.</p>
+      </div>
+      <div class="plan" id="pacote">
+        <h3 class="plan-name">Pacote de 8 sessões</h3>
+        <!-- Preço do pacote: mude aqui e o assistente passa a responder com o valor novo. O link de compra aparece aqui e no assistente (procure por mpago.la). -->
+        <p class="price"><span class="ref">8 avulsas sairiam por R$ 720</span><strong class="now" data-pack-price>R$ 497</strong></p>
+        <p class="until">R$ 62 por sessão</p>
+        <ul class="terms">
+          <li>8 sessões semanais de 50 minutos, em dia e horário fixos.</li>
+          <li>Pagamento no Pix ou parcelado no cartão, pelo Mercado Pago.</li>
+          <li>Em até 24 horas depois da compra, eu escrevo para o seu <span class="nb">e-mail</span> para combinarmos o horário.</li>
+          <li>Até 10 semanas para usar as 8 sessões. Remarcação com até 24 horas de antecedência; falta sem aviso conta como sessão realizada.</li>
+        </ul>
+        <a class="btn" href="https://mpago.la/1g9bTbf" target="_blank" rel="noopener">Comprar o pacote</a>
+        <p class="fine">Garantia de 7 dias: se desistir em até 7 dias depois da compra, você recebe o valor de volta.</p>
       </div>
     </div>
     <div class="cal" id="cal">
@@ -407,7 +431,8 @@ html:not(.js) .fab,html:not(.js) .music,html:not(.js) [data-chat-open],html:not(
       <details><summary>E se eu não souber o que dizer?</summary><p>Você pode começar por algo que aconteceu ou dizer que não sabe por onde começar. Não é preciso preparar nada.</p></details>
       <details><summary>Como me preparo para a sessão online?</summary><p>Reserve um lugar em que possa conversar com privacidade, com câmera, microfone e conexão estável.</p></details>
       <details><summary>E se eu não me sentir à vontade?</summary><p>Converse comigo sobre como se sentiu, e avaliamos juntos como seguir.</p></details>
-      <details><summary>Preciso fazer várias sessões?</summary><p>Não. O atendimento é por sessão, e a continuidade é combinada entre nós.</p></details>
+      <details><summary>Preciso fazer várias sessões?</summary><p>Não. Você pode começar com uma sessão avulsa e decidir depois. Se quiser continuidade com um valor menor por sessão, existe o pacote de 8 sessões.</p></details>
+      <details><summary>Como funciona o pacote de 8 sessões?</summary><p>São 8 sessões semanais, em dia e horário fixos, para usar em até 10 semanas. Você paga pelo Mercado Pago e, em até 24 horas, eu escrevo para o <span class="nb">e-mail</span> da compra para combinarmos o horário. Se desistir em até 7 dias depois da compra, você recebe o valor de volta.</p></details>
       <details><summary>Como funcionam privacidade, cancelamento e remarcação?</summary><p>As sessões são por videochamada e não são gravadas. Cancelamentos e remarcações com até 24 horas de antecedência não geram cobrança.</p></details>
       <p class="ask">Não achou a sua dúvida? <button class="link" type="button" data-chat-open>Pergunte ao assistente</button></p>
     </div>
@@ -560,18 +585,20 @@ html:not(.js) .fab,html:not(.js) .music,html:not(.js) [data-chat-open],html:not(
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var started=false,open=false,timer=null,calInView=false;
   function txt(sel){var e=document.querySelector(sel);return e?e.textContent.replace(/\s+/g,' ').trim().replace(/R\$ /g,'R$\u00A0'):'';}
-  var P={now:txt('[data-price-now]'),was:txt('[data-price-was]'),until:txt('[data-price-until]')};
+  var P={now:txt('[data-price-now]'),was:txt('[data-price-was]'),until:txt('[data-price-until]'),pack:txt('[data-pack-price]')};
+  var PACK='https://mpago.la/1g9bTbf';
   var IG='https://www.instagram.com/vithorforces/';
   function hello(){var h=new Date().getHours();return h>=5&&h<12?'Bom dia':(h>=12&&h<18?'Boa tarde':'Boa noite');}
 
   var AGENDAR=['Quero agendar','agendar'],OUTRA=['Outra dúvida','menu'];
-  var MENU=[['Como funciona?','como'],['Quanto custa?','preco'],['Não sei se é para mim','paramim'],['E se eu não souber o que dizer?','oquedizer'],['Cancelar ou remarcar','cancelar'],AGENDAR];
+  var MENU=[['Como funciona?','como'],['Quanto custa?','preco'],['Tem pacote de sessões?','pacote'],['Não sei se é para mim','paramim'],['E se eu não souber o que dizer?','oquedizer'],['Cancelar ou remarcar','cancelar'],AGENDAR];
   var FLOW={
     inicio:{say:[hello()+'. Estas são respostas automáticas que eu, Vithor, deixei prontas para as dúvidas mais comuns.','A conversa de verdade acontece na sessão. O que você quer saber?'],opts:MENU},
-    menu:{say:['Claro. O que mais você quer saber?'],opts:MENU.slice(0,5).concat([['Quem é você?','quem'],['Minha dúvida não está aqui','insta'],AGENDAR])},
-    como:{say:['Você escolhe um dia e um horário na agenda desta página e paga no próprio agendamento.','A confirmação chega por e-mail, com o link da videochamada. A sessão dura 50 minutos, é pelo Google Meet e não é gravada.'],opts:[['Quanto custa?','preco'],AGENDAR,OUTRA]},
-    preco:{say:['A sessão individual custa '+P.now+'.'+(P.was?' '+P.until+'; o valor cheio é '+P.was+'.':''),'Sem mensalidade e sem fidelidade: o pagamento é por sessão, feito no agendamento. O valor vigente é sempre o exibido na agenda.'],opts:[['Preciso fazer várias sessões?','varias'],AGENDAR,OUTRA]},
-    varias:{say:['Não. O atendimento é por sessão, e a continuidade é combinada entre nós.'],opts:[AGENDAR,OUTRA]},
+    menu:{say:['Claro. O que mais você quer saber?'],opts:MENU.slice(0,6).concat([['Quem é você?','quem'],['Minha dúvida não está aqui','insta'],AGENDAR])},
+    como:{say:['Você marca uma sessão avulsa direto na agenda desta página, ou compra o pacote de 8 sessões pelo Mercado Pago.','As sessões duram 50 minutos, são pelo Google Meet e não são gravadas. A confirmação chega por e-mail, com o link da videochamada.'],opts:[['Quanto custa?','preco'],AGENDAR,OUTRA]},
+    preco:{say:['A sessão avulsa custa '+P.now+'.'+(P.was?' '+P.until+'; o valor cheio é '+P.was+'.':''),'Também tem o pacote de 8 sessões por '+P.pack+', que sai mais barato por sessão. Nos dois casos, sem mensalidade.'],opts:[['Como funciona o pacote?','pacote'],AGENDAR,OUTRA]},
+    pacote:{say:['São 8 sessões semanais de 50 minutos, em dia e horário fixos, por '+P.pack+'. Dá para pagar no Pix ou parcelar no cartão, pelo Mercado Pago.','Em até 24 horas depois da compra, eu escrevo para o seu e-mail para combinarmos o horário. Se desistir em até 7 dias, você recebe o valor de volta.'],opts:[['Comprar o pacote',PACK],['Ver os detalhes','#pacote'],OUTRA]},
+    varias:{say:['Não. Você pode começar com uma sessão avulsa e decidir depois.','Se quiser continuidade com um valor menor por sessão, existe o pacote de 8 sessões.'],opts:[['Como funciona o pacote?','pacote'],AGENDAR,OUTRA]},
     paramim:{say:['Esta página fala de situações como a cabeça que não desliga, o esgotamento, a solidão mesmo com gente por perto, as histórias que se repetem e as mudanças depois das quais a gente não sabe como seguir.','Se alguma delas parece sua, a sessão é um lugar para olhar para isso com calma. Você não precisa chegar com tudo claro.'],opts:[['Ver as situações','#dores'],['Como você trabalha?','trabalho'],AGENDAR,OUTRA]},
     trabalho:{say:['Não me prendo a uma única linha ou a um único autor. Uso o que cada abordagem tem de mais útil, de acordo com quem está na minha frente.','O objetivo é construir com você uma rota que faça sentido para a sua vida. Uma direção, não um roteiro pronto.'],opts:[['Ler a explicação completa','#como-trabalho'],AGENDAR,OUTRA]},
     oquedizer:{say:['Você pode começar por algo que aconteceu ou dizer que não sabe por onde começar. Não é preciso preparar nada.','Para a sessão, só reserve um lugar em que possa conversar com privacidade, com câmera, microfone e conexão estável.'],opts:[['E se eu não me sentir à vontade?','avontade'],AGENDAR,OUTRA]},
@@ -579,7 +606,7 @@ html:not(.js) .fab,html:not(.js) .music,html:not(.js) [data-chat-open],html:not(
     cancelar:{say:['Cancelamentos e remarcações com até 24 horas de antecedência não geram cobrança.','As sessões são por videochamada e não são gravadas.'],opts:[AGENDAR,OUTRA]},
     quem:{say:['Sou Vithor Forces, terapeuta, com múltiplas especializações.','Antes da clínica, construí uma carreira em tecnologia, e mudei de rumo quando percebi que o que mais me movia era entender a mente humana.'],opts:[['Ver a formação','#sobre'],AGENDAR,OUTRA]},
     insta:{say:['Então me escreva pelo Instagram, em @vithorforces.'],opts:[['Abrir o Instagram',IG],OUTRA]},
-    agendar:{say:['Combinado. Vou te levar até a agenda: é só escolher o dia e o horário.'],then:'#agendar',opts:[OUTRA]}
+    agendar:{say:['Combinado. Vou te levar até a agenda: é só escolher o dia e o horário.'],then:'#cal',opts:[OUTRA]}
   };
 
   function scrollLog(){log.scrollTop=log.scrollHeight;}
@@ -601,7 +628,7 @@ html:not(.js) .fab,html:not(.js) .music,html:not(.js) [data-chat-open],html:not(
       var label=o[0],to=o[1],el;
       if(/^https?:/.test(to)){el=document.createElement('a');el.href=to;el.target='_blank';el.rel='noopener';}
       else{el=document.createElement('button');el.type='button';el.addEventListener('click',function(){pick(label,to);});}
-      el.className='opt'+(to==='agendar'?' opt--go':'');el.textContent=label;opts.appendChild(el);
+      el.className='opt'+(to==='agendar'||to===PACK?' opt--go':'');el.textContent=label;opts.appendChild(el);
     });
     scrollLog();
   }
