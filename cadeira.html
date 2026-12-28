@@ -47,6 +47,13 @@ section{padding:78px var(--g)}
 <body>
 
 <style>
+.med{position:absolute;z-index:6;inset:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;padding:4px 10px;background:#0D0B08eb;border-bottom:1px solid #3A3327;color:var(--claro2);font:15px/1.2 "Rotulo",system-ui,sans-serif}
+.med[hidden]{display:none}
+.med span{margin-right:2px}
+.med button{min-width:52px;min-height:36px;padding:0 12px;border:1px solid #6B624F;border-radius:4px;background:none;color:var(--claro);font:inherit;cursor:pointer}
+.med button:hover{border-color:var(--claro2)}
+@media(max-width:800px){.med:not([hidden])+.heroi img{width:min(100%,46svh);padding-top:20px}}
+@media(max-width:800px) and (max-height:600px){.med:not([hidden])+.heroi img{width:37svh}}
 .heroi{background:var(--tinta);color:var(--claro);overflow:hidden}
 .heroi img{width:min(100%,50svh);height:auto;margin-inline:auto}
 .heroi .t{position:relative;z-index:0;margin-top:max(-25vw,-14.6svh);padding:0 20px 46px;text-align:center}
@@ -64,6 +71,7 @@ section{padding:78px var(--g)}
 .heroi .t{margin:0;padding:40px 0;text-align:left}.heroi .t p{text-wrap:pretty}.heroi h1{font-size:min(88px,6.7vw)}.heroi .t::before{content:none}.heroi .bt{width:auto}.heroi p{max-width:27em}
 }
 </style>
+<div class="med" id="med" role="region" aria-label="Cookies" hidden><span>Aceita cookies de anúncio?</span><button type="button" data-v="1">Sim</button><button type="button" data-v="0">Não</button></div>
 <header class="heroi">
 <picture><source media="(min-width:801px)" srcset="livro-arq/heroi.webp" width="1080" height="1350"><img src="livro-arq/heroi-m.webp" width="720" height="900" fetchpriority="high" alt="O livro A Cadeira Emocional, de Vithor Forces, apoiado em um trono de couro preto com entalhes de prata"></picture>
 <div class="t">
@@ -258,6 +266,7 @@ footer{padding:44px var(--g) 116px;background:var(--tinta);color:var(--claro2);f
 footer p+p{margin-top:18px}
 footer b{display:block;margin-bottom:2px;font:26px/1.2 "Titulo",Georgia,serif;color:var(--claro)}
 footer a{color:var(--claro);text-underline-offset:4px}
+footer button{padding:0;border:0;background:none;color:var(--claro);font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 @media(min-width:801px){footer{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:18px 48px;align-items:start}footer p+p{margin:0}footer p:last-child{grid-column:1/-1}}
 .barra{position:fixed;z-index:5;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(16px,var(--g)) calc(10px + env(safe-area-inset-bottom,0px));background:var(--tinta);border-top:1px solid #453E31;color:var(--claro);visibility:hidden;transform:translateY(100%);transition:transform .22s,visibility .22s}
 .barra.on{visibility:visible;transform:none}
@@ -269,15 +278,45 @@ footer a{color:var(--claro);text-underline-offset:4px}
 <p><b>Vithor Forces</b>CNPJ 68.743.070/0001-73<br>Rio de Janeiro, RJ<br><a href="mailto:vithorforces@gmail.com">vithorforces@gmail.com</a></p>
 <p><a href="https://www.vithorforces.com.br/">vithorforces.com.br</a><br><a href="https://www.instagram.com/vithorforces/">@vithorforces no Instagram</a></p>
 <p>Se na sua relação existe agressão ou ameaça, ligue 190. Para orientação, 180, gratuito e 24 horas.</p>
+<p id="med-texto"></p>
 <p>© 2026 Vithor Forces</p>
 </footer>
 <div class="barra" id="barra"><p><b>R$&nbsp;37</b>e-book em PDF</p><a class="bt comprar" href="https://pay.hotmart.com/C101941978I">Comprar o livro</a></div>
 
 <script>
 {
-// ---------- leva a origem da visita (utm, src) até o checkout, para saber de onde veio cada venda ----------
+// ---------- leva a origem da visita (utm, src, sck) e o clique do anúncio (fbclid) até o checkout, para saber de onde veio cada venda ----------
 const $=(s,p=document)=>[...p.querySelectorAll(s)];
-for(const a of $('.comprar')){const u=new URL(a.href);new URLSearchParams(location.search).forEach((v,k)=>{if(/^(utm_|src$|sck$)/.test(k))u.searchParams.set(k,v)});a.href=u}
+for(const a of $('.comprar')){const u=new URL(a.href);new URLSearchParams(location.search).forEach((v,k)=>{if(/^(utm_|src$|sck$|fbclid$)/.test(k))u.searchParams.set(k,v)});a.href=u}
+
+// ---------- pixel da Meta: só liga se a pessoa aceitar. Conta a visita, quem chega no preço e quem toca em comprar; o pagamento e a venda quem conta é o pixel dentro da Hotmart ----------
+const PIXEL='1715933853568892',livro={content_name:'A Cadeira Emocional',content_ids:['C101941978I'],content_type:'product',value:37,currency:'BRL'},med=document.getElementById('med'),mt=document.getElementById('med-texto');
+let medir=null,viuPreco=false;try{medir=localStorage.getItem('medicao')}catch{}
+const conta=(...a)=>{if(medir==='1'&&window.fbq)fbq('track',...a)};
+function liga(){
+  if(window.fbq)fbq('consent','grant');
+  else{
+    !function(f,b,e,v,n,t,s){n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/pt_BR/fbevents.js');
+    fbq('set','autoConfig',false,PIXEL);fbq('init',PIXEL);
+  }
+  conta('PageView');if(viuPreco)conta('ViewContent',livro);
+}
+function mostra(){
+  med.hidden=medir!==null;
+  const b=document.createElement('button');b.type='button';b.textContent=medir==='1'?'Desligar':'Aceitar';b.addEventListener('click',()=>escolhe(medir==='1'?'0':'1'));
+  mt.replaceChildren(medir==='1'?'Você aceitou os cookies da Meta, que medem o resultado dos anúncios. ':'Esta página só usa cookies da Meta, para medir o resultado dos anúncios, se você aceitar. ',b);
+}
+function escolhe(v){
+  medir=v;try{localStorage.setItem('medicao',v)}catch{}
+  if(v==='1')liga();else{if(window.fbq)fbq('consent','revoke');for(const a of $('.comprar')){const u=new URL(a.href);u.searchParams.delete('fbclid');a.href=u}}
+  mostra();
+}
+for(const b of $('button',med))b.addEventListener('click',()=>escolhe(b.dataset.v));
+for(const a of $('.comprar'))a.addEventListener('click',()=>conta('AddToCart',livro));
+const preco=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){viuPreco=true;conta('ViewContent',livro);preco.disconnect()}},{threshold:.5});
+preco.observe(document.querySelector('.of .p'));
+if(medir==='1')liga();
+mostra();
 
 // ---------- barra de compra: aparece depois do primeiro botão e some na oferta ----------
 const barra=document.getElementById('barra'),ve={bt1:true,oferta:false};
