@@ -362,7 +362,7 @@ function liga(){
 }
 function mostra(){
   const b=document.createElement('button');b.type='button';b.textContent=medir?'Desligar':'Ligar';b.addEventListener('click',()=>escolhe(!medir));
-  mt.replaceChildren(medir?'Esta página usa cookies da Meta para medir o resultado dos anúncios. ':'Os cookies da Meta estão desligados neste aparelho. ',b);
+  mt.replaceChildren(medir?'Esta página usa cookies da Meta para medir a leitura e o resultado dos anúncios. ':'Os cookies da Meta estão desligados neste aparelho. ',b);
 }
 const semClique=()=>{for(const a of $('.comprar')){const u=new URL(a.href);u.searchParams.delete('fbclid');a.href=u}};
 function escolhe(v){
@@ -375,6 +375,12 @@ const preco=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){viuPr
 preco.observe(document.querySelector('.of .p'));
 if(medir)liga();else semClique();
 mostra();
+
+// ---------- até onde a pessoa leu: um aviso por trecho, uma vez por visita, só se o trecho ficou parado na tela. Com o preço e o toque em comprar, dá a escada inteira ----------
+const leitura=n=>{if(medir&&window.fbq)fbq('trackCustom',n)},trechos={'.sin details:nth-child(2)':'Leu1Frases','.fase dl':'Leu2Fase','.cad .b':'Leu3Cadeira','#livro h3':'Leu4Livro','.aut .t':'Leu5Autor'},relogio=new Map;
+const olhos=new IntersectionObserver(es=>{for(const e of es){clearTimeout(relogio.get(e.target));if(e.isIntersecting)relogio.set(e.target,setTimeout(()=>{leitura(e.target.dataset.leu);olhos.unobserve(e.target)},700))}},{threshold:.2});
+for(const q in trechos){const e=document.querySelector(q);e.dataset.leu=trechos[q];olhos.observe(e)}
+setTimeout(()=>{if(document.visibilityState==='visible')leitura('Ficou10s')},10000);
 
 // ---------- barra de baixo: aparece depois do que o livro tem, sem preço; quem já viu a oferta passa a ver o preço nela. Some onde já existe botão de comprar ----------
 const barra=document.getElementById('barra');let pedido=false;
