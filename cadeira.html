@@ -2,13 +2,13 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Você vive pisando em ovos? | A Cadeira Emocional</title>
+<title>Como evitar, diagnosticar e curar relações tóxicas | A Cadeira Emocional</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Frases para reler nos dias difíceis, e o livro de onde elas saíram. E-book de Vithor Forces.">
 <meta name="theme-color" content="#17140F">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Você vive pisando em ovos?">
+<meta property="og:title" content="Como evitar, diagnosticar e curar relações tóxicas">
 <meta property="og:description" content="A Cadeira Emocional, e-book de Vithor Forces.">
 <meta property="og:image" content="https://www.vithorforces.com.br/livro-arq/compartilhar.jpg">
 <meta property="og:url" content="https://www.vithorforces.com.br/cadeira">
@@ -22,6 +22,7 @@
 @font-face{font-family:"Titulo";font-style:italic;src:url(livro-arq/titulo-i.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Texto";src:url(livro-arq/texto.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Texto";font-style:italic;src:url(livro-arq/texto-i.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Forte";src:url(livro-arq/forte.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Rotulo";src:url(livro-arq/rotulo.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light;--creme:#FAF6EE;--tinta:#17140F;--barro:#B4532E;--barro2:#8F3F20;--areia:#E2D7C3;--mudo:#5E574C;--claro:#F3ECDF;--claro2:#CDC3B2;--brasa:#F2894F;--abobora:#BF4A1B;
 --g:max(22px,calc((100vw - 1120px)/2))}
@@ -47,25 +48,33 @@ section{padding:78px var(--g)}
 <body>
 
 <style>
-.heroi{position:relative;background:var(--tinta);color:var(--claro);overflow:hidden;text-align:center}
-.heroi .t{position:relative;z-index:1;padding:20px 14px 0}
-.heroi h1{font:clamp(56px,17.4vw,92px)/.93 "Capa","Titulo",Georgia,serif;letter-spacing:-.014em;text-transform:uppercase}
-.heroi h1 span{display:block;margin-bottom:.24em;font-size:.39em;line-height:1;letter-spacing:.06em;color:var(--brasa)}
-.heroi p{margin:10px auto 0;max-width:21em;padding:0 8px;color:var(--claro2);line-height:1.34;text-wrap:balance}
-.heroi p b{font-weight:400;color:#fff}
-.heroi img{display:block;width:100%;height:clamp(140px,26svh,230px);margin-top:-14px;object-fit:cover;object-position:50% 90%;-webkit-mask:linear-gradient(#0000 6%,#000 46%);mask:linear-gradient(#0000 6%,#000 46%)}
+.heroi{--ab:min(54vw,30svh);position:relative;background:var(--tinta);color:#fff;overflow:hidden;text-align:center}
+.heroi picture{position:absolute;inset:0 0 auto;height:calc(var(--ab) + 17vw)}
+.heroi picture::after{content:"";position:absolute;inset:0;background:linear-gradient(#17140F00 26%,#17140F2e 42%,#17140F85 57%,#17140Fd9 72%,var(--tinta) 90%)}
+.heroi img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.heroi .t{position:relative;padding:var(--ab) 12px 22px}
+.heroi h1{font:clamp(52px,16.3vw,96px)/.96 "Capa","Titulo",Georgia,serif;letter-spacing:-.012em;text-transform:uppercase}
+.heroi h1 span{display:block;margin-bottom:.16em;font-size:.302em;line-height:1.18;letter-spacing:.035em;white-space:nowrap}
+.heroi h1 b{display:block;font-weight:inherit;color:var(--brasa)}
+.heroi p{margin:12px auto 0;max-width:22em;padding:0 6px;color:var(--claro);line-height:1.34;text-wrap:balance}
+.heroi p b{font:1em/1.34 "Forte","Texto",Georgia,serif;color:#fff}
 @media(min-width:801px){
-.heroi{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;padding-left:var(--g);height:min(84svh,800px);text-align:left}
-.heroi .t{padding:0 40px 0 0}.heroi h1{font-size:min(108px,7.7vw)}.heroi p{margin:26px 0 0;padding:0;max-width:24em;font-size:23px;text-wrap:pretty}
-.heroi picture{align-self:stretch;height:min(84svh,800px)}.heroi img{height:100%;margin:0;object-position:50% 100%;-webkit-mask:none;mask:none}
+.heroi{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;padding-left:var(--g);height:min(84svh,800px);text-align:left}
+.heroi .t{padding:0 30px 0 0}.heroi h1{font-size:min(112px,7.6vw)}.heroi h1 span{font-size:.31em}.heroi p{margin:24px 0 0;padding:0;max-width:24em;font-size:23px;text-wrap:pretty}
+.heroi picture{position:static;order:2;align-self:stretch;height:min(84svh,800px)}.heroi picture::after{content:none}.heroi img{object-position:50% 6%}
 }
+strong{font-family:"Forte","Texto",Georgia,serif;font-weight:400}
+.des strong,.cad strong,.aut strong,.fim strong,.of strong{color:#fff}
+.liv h2 b,.ind h2 b,.duv h2 b{font-weight:inherit;color:var(--abobora)}
+.of h2 b{font-weight:inherit;color:#FFC78F}
+.of .a strong{font:inherit;color:#FFC78F}
 </style>
 <header class="heroi" id="topo">
+<picture><source media="(min-width:801px)" srcset="livro-arq/capa.webp" width="1080" height="1350"><img src="livro-arq/capa-m.webp" width="900" height="717" fetchpriority="high" alt="A cadeira de couro preto e prata da capa do livro, diante de uma parede terracota"></picture>
 <div class="t">
-<h1><span>Você vive</span>Pisando em&nbsp;ovos?</h1>
-<p>Não tem grito nem escândalo. <b>Mas tem algo errado, e você não sabe dizer o quê.</b></p>
+<h1><span>Como evitar, diagnosticar<br>e curar</span>Relações <b>tóxicas</b></h1>
+<p>Nem sempre tem grito. <b>Às vezes, é só você pisando em ovos, sem saber dizer por quê.</b></p>
 </div>
-<picture><source media="(min-width:801px)" srcset="livro-arq/ovos.webp" width="1080" height="1350"><img src="livro-arq/ovos-m.webp" width="900" height="583" fetchpriority="high" alt="Trono de couro preto e prata com os pés em cima de ovos, um deles já quebrado"></picture>
 </header>
 
 <style>
@@ -96,21 +105,21 @@ section{padding:78px var(--g)}
 <h2>Para reler nos dias difíceis<small>12 frases do livro A Cadeira Emocional</small></h2>
 <div>
 <div class="l">
-<details open><summary>Os sinais não gritam. <b>Sussurram.</b></summary><p>Por isso demora tanto para perceber. Não foi ingenuidade sua.<small>Está no capítulo 3</small></p></details>
-<details><summary>Seu amor não salva <b>quem não quer ser salvo.</b><span class="q">Toque para ler com calma</span></summary><p>Você tentou de tudo, e isso não foi pouco. Não faltou amor. Faltou a outra pessoa querer.<small>Está no capítulo 8</small></p></details>
-<details><summary>O que você tolera, <b>você ensina.</b></summary><p>Isso não joga a culpa em você. Só lembra que o próximo limite ainda está na sua mão.<small>Está no capítulo 10</small></p></details>
-<details><summary>Quando falta clareza, <b>sobra desgaste.</b></summary><p>Viver tentando adivinhar cansa mais do que ouvir um não. O seu cansaço tem motivo.<small>Está no capítulo 5</small></p></details>
-<details><summary>Voltar sem mudar <b>é repetir.</b></summary><p>Se você voltou, foi por esperança, e ninguém precisa ter vergonha disso. Agora dá para perguntar o que mudou.<small>Está no capítulo 6</small></p></details>
-<details><summary>Quando você pula o luto, <b>o luto pula em você.</b></summary><p>Se ainda dói, não é atraso. Você só não terminou de se despedir.<small>Está no capítulo 9</small></p></details>
-<details><summary>Dá para brigar <b>sem perder o respeito.</b></summary><p>Se na sua casa toda briga virou ferida, talvez ninguém tenha te mostrado outro jeito. Ele existe.<small>Está no capítulo 4</small></p></details>
-<details><summary>Culpa paralisa. <b>Responsabilidade liberta.</b></summary><p>Dá para olhar para a sua parte sem se castigar por ela.<small>Está no capítulo 7</small></p></details>
-<details><summary>Às vezes o amor <b>só precisa ser traduzido.</b></summary><p>Pode ser que vocês se amem e estejam falando línguas diferentes. Isso dá para aprender.<small>Está no capítulo 11</small></p></details>
-<details><summary>Levante <b>antes de cair.</b></summary><p>Sair a tempo também é cuidar de si. Você não precisa esperar a cadeira quebrar.<small>Está no capítulo 12</small></p></details>
-<details><summary>Não se ama <b>o que não se admira.</b></summary><p>Se o amor esfriou e você se culpa por isso, olhe para a admiração. Quase sempre ela saiu antes.<small>Está no capítulo 1</small></p></details>
-<details><summary>A admiração <b>gera a intimidade.</b></summary><p>Quando a intimidade some, o casal costuma sofrer calado. Acontece com muita gente, e dá para entender por onde ela saiu.<small>Está no capítulo 2</small></p></details>
+<details open><summary>Os sinais não gritam. <b>Sussurram.</b></summary><p>Por isso demora tanto para perceber. <strong>Não foi ingenuidade sua.</strong><small>Está no capítulo 3</small></p></details>
+<details><summary>Seu amor não salva <b>quem não quer ser salvo.</b><span class="q">Toque para ler com calma</span></summary><p>Você tentou de tudo, e isso não foi pouco. <strong>Não faltou amor.</strong> Faltou a outra pessoa querer.<small>Está no capítulo 8</small></p></details>
+<details><summary>O que você tolera, <b>você ensina.</b></summary><p>Isso não joga a culpa em você. Só lembra que <strong>o próximo limite ainda está na sua mão.</strong><small>Está no capítulo 10</small></p></details>
+<details><summary>Quando falta clareza, <b>sobra desgaste.</b></summary><p>Viver tentando adivinhar cansa mais do que ouvir um não. <strong>O seu cansaço tem motivo.</strong><small>Está no capítulo 5</small></p></details>
+<details><summary>Voltar sem mudar <b>é repetir.</b></summary><p>Se você voltou, foi por esperança, e <strong>ninguém precisa ter vergonha disso.</strong> Agora dá para perguntar o que mudou.<small>Está no capítulo 6</small></p></details>
+<details><summary>Quando você pula o luto, <b>o luto pula em você.</b></summary><p><strong>Se ainda dói, não é atraso.</strong> Você só não terminou de se despedir.<small>Está no capítulo 9</small></p></details>
+<details><summary>Dá para brigar <b>sem perder o respeito.</b></summary><p>Se na sua casa toda briga virou ferida, talvez ninguém tenha te mostrado outro jeito. <strong>Ele existe.</strong><small>Está no capítulo 4</small></p></details>
+<details><summary>Culpa paralisa. <b>Responsabilidade liberta.</b></summary><p>Dá para olhar para a sua parte <strong>sem se castigar por ela.</strong><small>Está no capítulo 7</small></p></details>
+<details><summary>Às vezes o amor <b>só precisa ser traduzido.</b></summary><p>Pode ser que vocês se amem e estejam falando línguas diferentes. <strong>Isso dá para aprender.</strong><small>Está no capítulo 11</small></p></details>
+<details><summary>Levante <b>antes de cair.</b></summary><p><strong>Sair a tempo também é cuidar de si.</strong> Você não precisa esperar a cadeira quebrar.<small>Está no capítulo 12</small></p></details>
+<details><summary>Não se ama <b>o que não se admira.</b></summary><p>Se o amor esfriou e você se culpa por isso, olhe para a admiração. <strong>Quase sempre ela saiu antes.</strong><small>Está no capítulo 1</small></p></details>
+<details><summary>A admiração <b>gera a intimidade.</b></summary><p>Quando a intimidade some, o casal costuma sofrer calado. Acontece com muita gente, e <strong>dá para entender por onde ela saiu.</strong><small>Está no capítulo 2</small></p></details>
 </div></div>
 <div class="f"><p class="v">Se uma delas parou em você, <b>não foi à toa.</b></p>
-<p class="w">Cada frase abre um capítulo do livro. É lá que ela vira pergunta, exemplo e caminho.</p>
+<p class="w">Cada frase abre um capítulo do livro. <strong>É lá que ela vira pergunta, exemplo e caminho.</strong></p>
 <a class="bt" href="#livro">Ver o que tem no livro</a></div>
 </section>
 
@@ -164,7 +173,7 @@ section{padding:78px var(--g)}
 <button type="button" data-q="fe" aria-pressed="false">Confiança</button>
 <button type="button" data-q="fd" aria-pressed="false">Diálogo</button>
 </div>
-<div class="f" id="fala" aria-live="polite"><p>Com as quatro firmes, a cadeira está completa. O&nbsp;nome dela é admiração.</p><p>Muitos casais perdem a intimidade porque não se admiram mais. Procuram o motivo no quarto, e ele está na cadeira.</p></div>
+<div class="f" id="fala" aria-live="polite"><p>Com as quatro firmes, a cadeira está completa. O&nbsp;nome dela é admiração.</p><p>Muitos casais perdem a intimidade porque não se admiram mais. Procuram o motivo no quarto, e <strong>ele está na cadeira.</strong></p></div>
 </section>
 
 <style>
@@ -181,11 +190,11 @@ section{padding:78px var(--g)}
 @media(min-width:801px){.liv .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:48px;margin-top:16px}.liv ol{columns:2;column-gap:64px;max-width:900px}}
 </style>
 <section class="liv papel" id="livro">
-<h2>O que você encontra no livro</h2>
+<h2>O que você encontra <b>no livro</b></h2>
 <div class="tres">
-<div><h3>Evitar</h3><ul><li>O que observar nos primeiros 90 dias, quando quase todo mundo mostra o melhor lado.<small>Capítulo 3</small></li><li>Quatro perguntas para responder antes de voltar com alguém.<small>Capítulo 6</small></li><li>Três perguntas para fazer antes de começar outra história.<small>Capítulo 9</small></li></ul></div>
-<div><h3>Diagnosticar</h3><ul><li>Qual das quatro pernas rachou primeiro na sua relação.<small>Capítulo 1</small></li><li>Oito frases que parecem carinho, e qual perna cada uma vai serrando.<small>Capítulo 3</small></li><li>Três perguntas para saber se ainda existe alegria ou só esperança.<small>Capítulo 5</small></li></ul></div>
-<div><h3>Curar</h3><ul><li>O caminho de volta da intimidade, e por que ele não começa pela cama.<small>Capítulo 2</small></li><li>Cinco regras para brigar com respeito, quando ainda vale a pena ficar.<small>Capítulo 4</small></li><li>Como sair do papel de quem salva o outro e se esquece de si.<small>Capítulo 8</small></li></ul></div>
+<div><h3>Evitar</h3><ul><li>O que observar <strong>nos primeiros 90 dias</strong>, quando quase todo mundo mostra o melhor lado.<small>Capítulo 3</small></li><li><strong>Quatro perguntas</strong> para responder antes de voltar com alguém.<small>Capítulo 6</small></li><li><strong>Três perguntas para fazer</strong> antes de começar outra história.<small>Capítulo 9</small></li></ul></div>
+<div><h3>Diagnosticar</h3><ul><li>Qual das quatro pernas <strong>rachou primeiro</strong> na sua relação.<small>Capítulo 1</small></li><li><strong>Oito frases que parecem carinho</strong>, e qual perna cada uma vai serrando.<small>Capítulo 3</small></li><li>Três perguntas para saber se ainda existe <strong>alegria ou só esperança.</strong><small>Capítulo 5</small></li></ul></div>
+<div><h3>Curar</h3><ul><li><strong>O caminho de volta da intimidade</strong>, e por que ele não começa pela cama.<small>Capítulo 2</small></li><li><strong>Cinco regras para brigar com respeito</strong>, quando ainda vale a pena ficar.<small>Capítulo 4</small></li><li>Como <strong>sair do papel de quem salva o outro</strong> e se esquece de si.<small>Capítulo 8</small></li></ul></div>
 </div>
 <details><summary>Ver os 12 capítulos e o exercício final</summary><ol><li>A analogia da cadeira</li><li>A intimidade que se perde</li><li>Não ignore os sinais</li><li>As linguagens do conflito</li><li>Pessoas confusas destroem pessoas incríveis</li><li>O ciclo das idas e vindas</li><li>A armadilha da terceirização de culpa</li><li>A síndrome do salvador</li><li>A ilusão do recomeço</li><li>A cadeira que sustenta você</li><li>O amor que se perde na tradução</li><li>Aprenda a levantar antes de cair</li></ol><p class="x">Exercício final: uma carta em quatro partes, para dizer o que ficou guardado.</p></details>
 </section>
@@ -207,17 +216,17 @@ section{padding:78px var(--g)}
 @media(min-width:801px){.of .c{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:72px;margin-top:44px}.of img{grid-row:1/3;width:min(100%,400px);margin:0 auto}.of .v{align-self:end}.of .r{grid-column:2;align-self:start}}
 </style>
 <section class="of" id="oferta">
-<h2>Comece pelo capítulo que mais parece com a sua história.</h2>
+<h2>Comece pelo capítulo <b>que mais parece com a sua história.</b></h2>
 <div class="c">
 <img src="livro-arq/livro.webp" width="560" height="860" loading="lazy" alt="Capa do e-book A Cadeira Emocional">
 <div class="v">
-<p class="a">O livro inteiro custa menos do que uma sessão de terapia.</p>
+<p class="a">O livro inteiro custa <strong>menos do que uma sessão de terapia.</strong></p>
 <p class="p"><small>R$</small>37</p>
 </div>
 <div class="r">
 <a class="bt comprar" id="bt3" href="https://pay.hotmart.com/C101941978I">Comprar o livro</a>
-<p class="d">Pagamento único, no Pix, no cartão ou no boleto, pela Hotmart. Se você ler e achar que não era para você, peça o dinheiro de volta em até 7 dias.</p>
-<ul><li>E-book em PDF, com 98 páginas</li><li>Perguntas e exercícios em cada capítulo</li><li>Chega no seu e-mail assim que o pagamento é aprovado</li><li>Para ler no celular, no tablet ou no computador</li></ul>
+<p class="d">Pagamento único, no Pix, no cartão ou no boleto, pela Hotmart. Se você ler e achar que não era para você, peça <strong>o dinheiro de volta em até 7 dias.</strong></p>
+<ul><li>E-book em PDF, com <strong>98 páginas</strong></li><li><strong>Perguntas e exercícios</strong> em cada capítulo</li><li><strong>Chega no seu e-mail</strong> assim que o pagamento é aprovado</li><li>Para ler <strong>no celular, no tablet ou no computador</strong></li></ul>
 </div>
 </div>
 </section>
@@ -233,7 +242,7 @@ section{padding:78px var(--g)}
 @media(min-width:801px){.ind .fo div{display:flex}}
 </style>
 <section class="ind papel">
-<div class="fo"><h2>Leia algumas páginas</h2><div><button type="button" id="ant" aria-label="Páginas anteriores"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 3 6 10l7 7"/></svg></button><button type="button" id="pro" aria-label="Próximas páginas"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m7 3 7 7-7 7"/></svg></button></div></div>
+<div class="fo"><h2>Leia <b>algumas páginas</b></h2><div><button type="button" id="ant" aria-label="Páginas anteriores"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 3 6 10l7 7"/></svg></button><button type="button" id="pro" aria-label="Próximas páginas"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m7 3 7 7-7 7"/></svg></button></div></div>
 <div class="folhas" id="folhas" tabindex="0" role="region" aria-label="Páginas do livro">
 <img src="livro-arq/pagina-perna.webp" width="560" height="875" loading="lazy" alt="Página A perna do diálogo, com o trono e os sinais de que ela rachou">
 <img src="livro-arq/pagina-intimidade.webp" width="560" height="875" loading="lazy" alt="Abertura do capítulo 2, A intimidade que se perde, com dois tronos distantes">
@@ -260,9 +269,9 @@ section{padding:78px var(--g)}
 <section class="aut escuro">
 <img src="livro-arq/autor.webp" width="875" height="1125" loading="lazy" alt="Vithor Forces, de camisa preta, com a mão no queixo">
 <div class="t">
-<h2>Por que eu escrevi este livro</h2>
-<p>Depois de assistir a <i>É Assim que Acaba</i>, percebi quanta gente vive algo parecido. Sem a agressão, mas com chantagem, culpa e cobrança que passam por amor.</p>
-<p>Eu conhecia essa dor. Tentei salvar quem não queria ser salvo e ignorei os sinais até quase não restar nada de mim.</p>
+<h2>Por que eu escrevi <b>este livro</b></h2>
+<p>Depois de assistir a <i>É Assim que Acaba</i>, <strong>percebi quanta gente vive algo parecido.</strong> Sem a agressão, mas com chantagem, culpa e cobrança que passam por amor.</p>
+<p><strong>Eu conhecia essa dor.</strong> Tentei salvar quem não queria ser salvo e ignorei os sinais até quase não restar nada de mim.</p>
 <ul><li>Ao contrário do que dizem, não foi o tempo que curou. Foi o enfrentamento.</li></ul>
 <p>Por isso resolvi pôr tudo em um livro só.</p>
 <p class="n"><b>Vithor Forces, terapeuta</b>Pós-graduado em Psicanálise, Psicologia Clínica, Logoterapia, Neurociências do Comportamento e Psicologia Positiva.</p>
@@ -280,10 +289,10 @@ section{padding:78px var(--g)}
 @media(min-width:801px){.duv{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:64px}.duv .l{margin-top:8px}}
 </style>
 <section class="duv papel">
-<h2>Ficou alguma dúvida?</h2>
+<h2>Ficou <b>alguma dúvida?</b></h2>
 <div class="l">
-<details><summary>E se eu não tiver certeza de que a minha relação faz mal?</summary><p>O livro também é para quem só desconfia. Ele não diz o que a sua relação é. Faz as perguntas que ajudam você a enxergar.</p></details>
-<details><summary>E se for só uma fase?</summary><p>Fase difícil passa quando os dois cuidam. Quando não é fase, volta sempre ao mesmo lugar e só muda o motivo da briga. O capítulo 3 tem três perguntas para tirar essa dúvida. A primeira é: você vive em paz nessa relação ou vive em alerta?</p></details>
+<details><summary>E se eu não tiver certeza de que a minha relação faz mal?</summary><p><strong>O livro também é para quem só desconfia.</strong> Ele não diz o que a sua relação é. Faz as perguntas que ajudam você a enxergar.</p></details>
+<details><summary>E se for só uma fase?</summary><p>Fase difícil passa quando os dois cuidam. Quando não é fase, volta sempre ao mesmo lugar e só muda o motivo da briga. O capítulo 3 tem três perguntas para tirar essa dúvida. A primeira é: <strong>você vive em paz nessa relação ou vive em alerta?</strong></p></details>
 <details><summary>Como eu recebo o livro?</summary><p>A Hotmart manda o acesso para o seu e-mail assim que o pagamento é aprovado. É um arquivo PDF: você baixa e lê em qualquer aparelho, quantas vezes quiser.</p></details>
 <details><summary>A compra é segura?</summary><p>O pagamento é feito na Hotmart, no Pix, no cartão ou no boleto. Eu não tenho acesso aos dados do seu cartão.</p></details>
 <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para pedir o dinheiro de volta, sem precisar explicar o motivo.</p></details>
@@ -306,7 +315,7 @@ section{padding:78px var(--g)}
 <section class="fim escuro" id="fim">
 <img src="livro-arq/porta.webp" width="800" height="867" loading="lazy" alt="O trono vazio ao lado de uma porta aberta, com a luz entrando">
 <div class="t"><h2>Você leu até aqui <b>por algum motivo.</b></h2>
-<p>Se uma daquelas frases parou em você, comece pelo capítulo dela.</p>
+<p>Se uma daquelas frases parou em você, <strong>comece pelo capítulo dela.</strong></p>
 <a class="bt comprar" id="bt4" href="https://pay.hotmart.com/C101941978I">Comprar o livro por R$&nbsp;37</a></div>
 </section>
 
