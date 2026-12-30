@@ -2,28 +2,28 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>Tem algo errado, e você não sabe dizer o quê | A Cadeira Emocional</title>
+<title>Você vive pisando em ovos? | A Cadeira Emocional</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Frases para reler nos dias difíceis, e o livro de onde elas saíram. E-book de Vithor Forces.">
 <meta name="theme-color" content="#17140F">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Tem algo errado, e você não sabe dizer o quê.">
+<meta property="og:title" content="Você vive pisando em ovos?">
 <meta property="og:description" content="A Cadeira Emocional, e-book de Vithor Forces.">
 <meta property="og:image" content="https://www.vithorforces.com.br/livro-arq/compartilhar.jpg">
 <meta property="og:url" content="https://www.vithorforces.com.br/cadeira">
 <link rel="canonical" href="https://www.vithorforces.com.br/cadeira">
 <link rel="preload" href="livro-arq/titulo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="livro-arq/titulo-i.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="livro-arq/capa2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="livro-arq/texto.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Capa";src:url(livro-arq/capa.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Capa";src:url(livro-arq/capa2.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Titulo";src:url(livro-arq/titulo.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Titulo";font-style:italic;src:url(livro-arq/titulo-i.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Texto";src:url(livro-arq/texto.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Texto";font-style:italic;src:url(livro-arq/texto-i.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Rotulo";src:url(livro-arq/rotulo.woff2) format("woff2");font-display:swap}
-:root{color-scheme:light;--creme:#FAF6EE;--tinta:#17140F;--barro:#B4532E;--barro2:#8F3F20;--areia:#E2D7C3;--mudo:#5E574C;--claro:#F3ECDF;--claro2:#CDC3B2;--brasa:#E58A62;
+:root{color-scheme:light;--creme:#FAF6EE;--tinta:#17140F;--barro:#B4532E;--barro2:#8F3F20;--areia:#E2D7C3;--mudo:#5E574C;--claro:#F3ECDF;--claro2:#CDC3B2;--brasa:#F2894F;--abobora:#BF4A1B;
 --g:max(22px,calc((100vw - 1120px)/2))}
 *{box-sizing:border-box;min-width:0;font-feature-settings:"lnum"!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -47,31 +47,32 @@ section{padding:78px var(--g)}
 <body>
 
 <style>
-.heroi{position:relative;background:var(--tinta);color:var(--claro);overflow:hidden}
-.heroi img{width:36svh;max-width:78vw;height:auto;margin:-4px auto 0}
-.heroi .t{position:relative;z-index:0;margin-top:max(-62vw,-21.5svh);padding:0 var(--g) 24px}
-.heroi .t::before{content:"";position:absolute;z-index:-1;inset:-22px 0 auto;height:200px;background:linear-gradient(#17140F00,#17140Fe0 30px,#17140Ff7 62px,var(--tinta) 96px)}
-.heroi h1{font-size:clamp(43px,11.9vw,88px);line-height:.96}
-.heroi p{margin-top:14px;color:var(--claro2);line-height:1.4;text-wrap:pretty}
+.heroi{position:relative;background:var(--tinta);color:var(--claro);overflow:hidden;text-align:center}
+.heroi .t{position:relative;z-index:1;padding:20px 14px 0}
+.heroi h1{font:clamp(56px,17.4vw,92px)/.93 "Capa","Titulo",Georgia,serif;letter-spacing:-.014em;text-transform:uppercase}
+.heroi h1 span{display:block;margin-bottom:.24em;font-size:.39em;line-height:1;letter-spacing:.06em;color:var(--brasa)}
+.heroi p{margin:10px auto 0;max-width:21em;padding:0 8px;color:var(--claro2);line-height:1.34;text-wrap:balance}
+.heroi p b{font-weight:400;color:#fff}
+.heroi img{display:block;width:100%;height:clamp(140px,26svh,230px);margin-top:-14px;object-fit:cover;object-position:50% 90%;-webkit-mask:linear-gradient(#0000 6%,#000 46%);mask:linear-gradient(#0000 6%,#000 46%)}
 @media(min-width:801px){
-.heroi{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;padding-left:var(--g);height:min(80svh,760px)}
-.heroi picture{order:2;align-self:start}.heroi img{width:auto;height:min(94svh,890px);max-width:none;margin:0 auto}
-.heroi .t{margin:0;padding:0 40px 0 0}.heroi .t::before{content:none}.heroi h1{font-size:min(84px,6.4vw)}.heroi p{margin-top:24px;max-width:25em;font-size:22px}
+.heroi{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;padding-left:var(--g);height:min(84svh,800px);text-align:left}
+.heroi .t{padding:0 40px 0 0}.heroi h1{font-size:min(108px,7.7vw)}.heroi p{margin:26px 0 0;padding:0;max-width:24em;font-size:23px;text-wrap:pretty}
+.heroi picture{align-self:stretch;height:min(84svh,800px)}.heroi img{height:100%;margin:0;object-position:50% 100%;-webkit-mask:none;mask:none}
 }
 </style>
 <header class="heroi" id="topo">
-<picture><source media="(min-width:801px)" srcset="livro-arq/heroi.webp" width="1080" height="1350"><img src="livro-arq/heroi-m.webp" width="720" height="900" fetchpriority="high" alt="O livro A Cadeira Emocional, de Vithor Forces, apoiado em um trono de couro preto com entalhes de prata"></picture>
 <div class="t">
-<h1>Tem algo errado, e&nbsp;você não sabe dizer&nbsp;o&nbsp;quê.</h1>
-<p>Não tem grito nem escândalo. Mas você vive pisando em ovos, e a intimidade sumiu.</p>
+<h1><span>Você vive</span>Pisando em&nbsp;ovos?</h1>
+<p>Não tem grito nem escândalo. <b>Mas tem algo errado, e você não sabe dizer o quê.</b></p>
 </div>
+<picture><source media="(min-width:801px)" srcset="livro-arq/ovos.webp" width="1080" height="1350"><img src="livro-arq/ovos-m.webp" width="900" height="583" fetchpriority="high" alt="Trono de couro preto e prata com os pés em cima de ovos, um deles já quebrado"></picture>
 </header>
 
 <style>
-.sin{padding-top:22px}
-.sin details:first-child summary{padding-top:12px}
-.sin h2{font:clamp(24px,6.3vw,34px)/1.1 "Titulo",Georgia,serif;letter-spacing:0;color:var(--barro2)}
-.sin .l{margin-top:4px}
+.sin{padding-top:0}
+.sin h2{margin:0 calc(var(--g)*-1);padding:15px var(--g) 16px;background:var(--barro);color:#fff;font:clamp(27px,7.2vw,36px)/1.05 "Titulo",Georgia,serif;letter-spacing:-.005em}
+.sin h2 small{display:block;margin-top:5px;font:17px/1.2 "Texto",Georgia,serif;letter-spacing:0;color:#FFE3D3}
+.sin summary b{display:block;font-weight:inherit;color:var(--abobora)}
 .sin details{border-bottom:1px solid var(--areia)}
 .sin summary{position:relative;padding:21px 46px 21px 0;font:italic clamp(27px,7.2vw,38px)/1.12 "Titulo",Georgia,serif;text-wrap:balance;cursor:pointer;list-style:none}
 .sin summary::-webkit-details-marker{display:none}
@@ -79,51 +80,54 @@ section{padding:78px var(--g)}
 .sin summary::after{transform:rotate(90deg)}
 .sin details[open] summary{padding-bottom:10px}
 .sin details[open] summary::before,.sin details[open] summary::after{top:36px}
-.sin details:first-child[open] summary::before,.sin details:first-child[open] summary::after{top:27px}
+
 .sin details[open] summary::after{transform:rotate(0)}
 .sin details p{padding:0 36px 20px 0;line-height:1.42;text-wrap:pretty}
-.sin details small{display:block;margin-top:7px;font-size:17px;color:var(--mudo)}
+.sin details small{display:block;margin-top:8px;font:16px/1.2 "Rotulo",system-ui,sans-serif;color:var(--abobora)}
 .sin .q{display:block;margin-top:7px;font:17px/1.2 "Texto",Georgia,serif;color:var(--mudo)}
 .sin .l.ja .q,.sin details[open] .q{display:none}
-.sin .v{margin-top:46px;font:clamp(38px,10vw,60px)/1 "Titulo",Georgia,serif;letter-spacing:-.012em;color:var(--barro2);text-wrap:balance}
+.sin .v b{font-weight:inherit;color:var(--abobora)}
+.sin .v{margin-top:46px;font:clamp(38px,10vw,60px)/1 "Titulo",Georgia,serif;letter-spacing:-.012em;text-wrap:balance}
 .sin .w{margin-top:18px;max-width:27em;text-wrap:pretty}
-.sin .f a{display:inline-block;margin-top:14px;padding:8px 0;color:var(--barro2);text-underline-offset:5px}
-@media(min-width:801px){.sin{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:80px;padding-top:44px}.sin .f{align-self:end}}
+.sin .f .bt{margin-top:24px}
+@media(min-width:801px){.sin{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:80px;padding-top:0}.sin h2{grid-column:1/-1;margin-bottom:26px;padding-block:22px 24px}.sin .f{align-self:end}.sin summary b{display:inline}}
 </style>
 <section class="sin papel" id="sinais">
+<h2>Para reler nos dias difíceis<small>12 frases do livro A Cadeira Emocional</small></h2>
 <div>
-<h2>Para reler nos dias difíceis</h2>
 <div class="l">
-<details open><summary>Os sinais não gritam.<br>Sussurram.</summary><p>Por isso demora tanto para perceber. Não foi ingenuidade sua.<small>Está no capítulo 3</small></p></details>
-<details><summary>Seu amor não salva quem não quer ser salvo.<span class="q">Toque para ler com calma</span></summary><p>Você tentou de tudo, e isso não foi pouco. Não faltou amor. Faltou a outra pessoa querer.<small>Está no capítulo 8</small></p></details>
-<details><summary>O que você tolera, você ensina.</summary><p>Isso não joga a culpa em você. Só lembra que o próximo limite ainda está na sua mão.<small>Está no capítulo 10</small></p></details>
-<details><summary>Quando falta clareza, sobra desgaste.</summary><p>Viver tentando adivinhar cansa mais do que ouvir um não. O seu cansaço tem motivo.<small>Está no capítulo 5</small></p></details>
-<details><summary>Voltar sem mudar é repetir.</summary><p>Se você voltou, foi por esperança, e ninguém precisa ter vergonha disso. Agora dá para perguntar o que mudou.<small>Está no capítulo 6</small></p></details>
-<details><summary>Quando você pula o luto,<br>o luto pula em você.</summary><p>Se ainda dói, não é atraso. Você só não terminou de se despedir.<small>Está no capítulo 9</small></p></details>
-<details><summary>Dá para brigar sem perder o respeito.</summary><p>Se na sua casa toda briga virou ferida, talvez ninguém tenha te mostrado outro jeito. Ele existe.<small>Está no capítulo 4</small></p></details>
-<details><summary>Culpa paralisa.<br>Responsabilidade liberta.</summary><p>Dá para olhar para a sua parte sem se castigar por ela.<small>Está no capítulo 7</small></p></details>
-<details><summary>Às vezes o amor só precisa ser traduzido.</summary><p>Pode ser que vocês se amem e estejam falando línguas diferentes. Isso dá para aprender.<small>Está no capítulo 11</small></p></details>
-<details><summary>Levante antes de cair.</summary><p>Sair a tempo também é cuidar de si. Você não precisa esperar a cadeira quebrar.<small>Está no capítulo 12</small></p></details>
-<details><summary>Não se ama o que não se admira.</summary><p>Se o amor esfriou e você se culpa por isso, olhe para a admiração. Quase sempre ela saiu antes.<small>Está no capítulo 1</small></p></details>
-<details><summary>A admiração gera a intimidade.</summary><p>Quando a intimidade some, o casal costuma sofrer calado. Acontece com muita gente, e dá para entender por onde ela saiu.<small>Está no capítulo 2</small></p></details>
+<details open><summary>Os sinais não gritam. <b>Sussurram.</b></summary><p>Por isso demora tanto para perceber. Não foi ingenuidade sua.<small>Está no capítulo 3</small></p></details>
+<details><summary>Seu amor não salva <b>quem não quer ser salvo.</b><span class="q">Toque para ler com calma</span></summary><p>Você tentou de tudo, e isso não foi pouco. Não faltou amor. Faltou a outra pessoa querer.<small>Está no capítulo 8</small></p></details>
+<details><summary>O que você tolera, <b>você ensina.</b></summary><p>Isso não joga a culpa em você. Só lembra que o próximo limite ainda está na sua mão.<small>Está no capítulo 10</small></p></details>
+<details><summary>Quando falta clareza, <b>sobra desgaste.</b></summary><p>Viver tentando adivinhar cansa mais do que ouvir um não. O seu cansaço tem motivo.<small>Está no capítulo 5</small></p></details>
+<details><summary>Voltar sem mudar <b>é repetir.</b></summary><p>Se você voltou, foi por esperança, e ninguém precisa ter vergonha disso. Agora dá para perguntar o que mudou.<small>Está no capítulo 6</small></p></details>
+<details><summary>Quando você pula o luto, <b>o luto pula em você.</b></summary><p>Se ainda dói, não é atraso. Você só não terminou de se despedir.<small>Está no capítulo 9</small></p></details>
+<details><summary>Dá para brigar <b>sem perder o respeito.</b></summary><p>Se na sua casa toda briga virou ferida, talvez ninguém tenha te mostrado outro jeito. Ele existe.<small>Está no capítulo 4</small></p></details>
+<details><summary>Culpa paralisa. <b>Responsabilidade liberta.</b></summary><p>Dá para olhar para a sua parte sem se castigar por ela.<small>Está no capítulo 7</small></p></details>
+<details><summary>Às vezes o amor <b>só precisa ser traduzido.</b></summary><p>Pode ser que vocês se amem e estejam falando línguas diferentes. Isso dá para aprender.<small>Está no capítulo 11</small></p></details>
+<details><summary>Levante <b>antes de cair.</b></summary><p>Sair a tempo também é cuidar de si. Você não precisa esperar a cadeira quebrar.<small>Está no capítulo 12</small></p></details>
+<details><summary>Não se ama <b>o que não se admira.</b></summary><p>Se o amor esfriou e você se culpa por isso, olhe para a admiração. Quase sempre ela saiu antes.<small>Está no capítulo 1</small></p></details>
+<details><summary>A admiração <b>gera a intimidade.</b></summary><p>Quando a intimidade some, o casal costuma sofrer calado. Acontece com muita gente, e dá para entender por onde ela saiu.<small>Está no capítulo 2</small></p></details>
 </div></div>
-<div class="f"><p class="v">Se uma delas parou em você, não foi à toa.</p>
+<div class="f"><p class="v">Se uma delas parou em você, <b>não foi à toa.</b></p>
 <p class="w">Cada frase abre um capítulo do livro. É lá que ela vira pergunta, exemplo e caminho.</p>
-<a href="#livro">Ver o que tem no livro</a></div>
+<a class="bt" href="#livro">Ver o que tem no livro</a></div>
 </section>
 
 <style>
 .des{color:var(--claro);background:linear-gradient(#17140F99,#17140F1f 34%,#17140F8c 70%,var(--tinta) 97%),url(livro-arq/couro-preto.webp) center/cover var(--tinta)}
 .des h2{max-width:11em}
+.des h2 b,.cad h2 b,.fim h2 b,.aut h2 b{font-weight:inherit;color:var(--brasa)}
+.cad .i b{font-weight:400;color:#fff}
 .des ul{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid #ffffff33}
 .des .e{margin-top:20px;color:var(--claro2)}
 .des li{padding:17px 0 19px;border-bottom:1px solid #ffffff33;font-size:19px;line-height:1.35;color:var(--claro2)}
-.des li b{display:block;margin-top:2px;font:italic clamp(31px,8.3vw,42px)/1.04 "Titulo",Georgia,serif;color:#F0A27E;text-wrap:balance}
+.des li b{display:block;margin-top:2px;font:italic clamp(31px,8.3vw,42px)/1.04 "Titulo",Georgia,serif;color:var(--brasa);text-wrap:balance}
 .des .s{margin-top:16px;font-size:17px;color:var(--claro2)}
 @media(min-width:801px){.des{display:grid;grid-template-columns:1fr 1fr;column-gap:72px}.des ul{margin-top:6px}}
 </style>
 <section class="des">
-<div><h2>Para conseguir ficar, a gente troca o nome das coisas.</h2>
+<div><h2>Para conseguir ficar, <b>a gente troca o nome das coisas.</b></h2>
 <p class="e">Foi o que eu fiz:</p></div>
 <div class="b"><ul><li>O que eu chamava de amor <b>era carência.</b></li><li>O que eu chamava de lealdade <b>era medo de ficar só.</b></li><li>O que eu chamava de força para insistir <b>era falta de coragem para encerrar.</b></li></ul>
 <p class="s">Vithor Forces, autor do livro</p></div>
@@ -150,8 +154,8 @@ section{padding:78px var(--g)}
 </style>
 <section class="cad escuro">
 <div class="h">
-<h2>Toda relação se apoia em quatro pernas.</h2>
-<p class="i">Juntas, elas geram admiração. E a admiração gera intimidade. Toque em uma perna e veja o que acontece quando ela falta.</p>
+<h2>Toda relação se apoia <b>em quatro pernas.</b></h2>
+<p class="i"><b>Juntas, elas geram admiração. E a admiração gera intimidade.</b> Toque em uma perna e veja o que acontece quando ela falta.</p>
 </div>
 <div class="q" id="palco"><img src="livro-arq/cadeira.webp" width="640" height="640" loading="lazy" alt="Trono de couro preto e prata, de pé sobre as quatro pernas"><canvas width="640" height="640" aria-hidden="true"></canvas></div>
 <div class="b" role="group" aria-label="Pernas da cadeira">
@@ -164,10 +168,10 @@ section{padding:78px var(--g)}
 </section>
 
 <style>
-.liv h3{margin-top:44px;font:clamp(29px,7.8vw,38px)/1 "Capa","Titulo",Georgia,serif;letter-spacing:.005em;text-transform:uppercase;color:var(--barro2)}
+.liv h3{margin-top:44px;font:clamp(29px,7.8vw,38px)/1 "Capa","Titulo",Georgia,serif;letter-spacing:.005em;text-transform:uppercase;color:var(--abobora)}
 .liv ul{list-style:none;margin:14px 0 0;padding:0}
 .liv ul li{padding:14px 0 15px;border-top:1px solid var(--areia);line-height:1.34;text-wrap:pretty}
-.liv ul small{display:block;margin-top:3px;font-size:17px;color:var(--mudo)}
+.liv ul small{display:block;margin-top:6px;font:16px/1.2 "Rotulo",system-ui,sans-serif;color:var(--abobora)}
 .liv details{margin-top:10px;padding-top:12px;border-top:1px solid var(--areia)}
 .liv summary{display:inline-block;padding:8px 0;color:var(--barro2);text-decoration:underline;text-underline-offset:5px;cursor:pointer;list-style:none}
 .liv summary::-webkit-details-marker{display:none}
@@ -301,7 +305,7 @@ section{padding:78px var(--g)}
 </style>
 <section class="fim escuro" id="fim">
 <img src="livro-arq/porta.webp" width="800" height="867" loading="lazy" alt="O trono vazio ao lado de uma porta aberta, com a luz entrando">
-<div class="t"><h2>Você leu até aqui por algum motivo.</h2>
+<div class="t"><h2>Você leu até aqui <b>por algum motivo.</b></h2>
 <p>Se uma daquelas frases parou em você, comece pelo capítulo dela.</p>
 <a class="bt comprar" id="bt4" href="https://pay.hotmart.com/C101941978I">Comprar o livro por R$&nbsp;37</a></div>
 </section>
