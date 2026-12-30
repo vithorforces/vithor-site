@@ -186,8 +186,7 @@ section{padding:78px var(--g)}
 .liv summary::-webkit-details-marker{display:none}
 .liv ol{margin:8px 0 0;padding-left:1.5em;color:var(--mudo)}
 .liv ol li{padding:4px 0 4px 4px}
-.liv .bt{width:100%;margin-top:26px}
-@media(min-width:801px){.liv .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:48px;margin-top:16px}.liv .bt{width:auto}.liv ol{columns:2;column-gap:64px;max-width:900px}}
+@media(min-width:801px){.liv .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:48px;margin-top:16px}.liv ol{columns:2;column-gap:64px;max-width:900px}}
 </style>
 <section class="liv papel" id="livro">
 <h2>O que você encontra no livro</h2>
@@ -197,11 +196,41 @@ section{padding:78px var(--g)}
 <div><h3>Curar</h3><ul><li>Cinco regras para brigar com respeito, quando ainda vale a pena ficar.<small>Capítulo 3</small></li><li>Como sair do papel de quem salva o outro e se esquece de si.<small>Capítulo 7</small></li><li>Uma carta em quatro partes para dizer o que ficou guardado. Você não precisa enviar.<small>Exercício final</small></li></ul></div>
 </div>
 <details><summary>Ver os 11 capítulos</summary><ol><li>A analogia da cadeira</li><li>Não ignore os sinais</li><li>As linguagens do conflito</li><li>Pessoas confusas destroem pessoas incríveis</li><li>O ciclo das idas e vindas</li><li>A armadilha da terceirização de culpa</li><li>A síndrome do salvador</li><li>A ilusão do recomeço</li><li>A cadeira que sustenta você</li><li>O amor que se perde na tradução</li><li>Aprenda a levantar antes de cair</li></ol></details>
-<a class="bt" id="bt2" href="#oferta">Quero ler o livro</a>
 </section>
 
 <style>
-.ind{padding-top:0}
+.of{color:#fff;background:linear-gradient(#5f2712b8,#5f271299),url(livro-arq/couro-terra.webp) center/cover var(--barro2)}
+.of h2{max-width:13em}
+.of .c{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:22px;align-items:center;margin-top:28px}
+.of img{width:100%;height:auto}
+.of .r{grid-column:1/-1}
+.of .a{margin-bottom:16px;font:italic clamp(24px,6.5vw,34px)/1.1 "Titulo",Georgia,serif;text-wrap:balance}
+.of .p{font:clamp(88px,25vw,132px)/.86 "Titulo",Georgia,serif;letter-spacing:-.03em}
+.of .p small{font-size:.42em;vertical-align:.72em;margin-right:.12em;letter-spacing:0}
+.of .d{margin-top:16px;font-size:18px;line-height:1.42;text-wrap:pretty}
+.of ul{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid #ffffff52}
+.of li{padding:11px 0;border-bottom:1px solid #ffffff52;line-height:1.35}
+.of .bt{width:100%;margin-top:28px;background:var(--creme);color:var(--tinta)}
+.of .bt:hover{background:#fff}
+@media(min-width:801px){.of .c{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:72px;margin-top:44px}.of img{grid-row:1/3;width:min(100%,400px);margin:0 auto}.of .v{align-self:end}.of .r{grid-column:2;align-self:start}}
+</style>
+<section class="of" id="oferta">
+<h2>Comece pelo capítulo que mais parece com a sua história.</h2>
+<div class="c">
+<img src="livro-arq/livro.webp" width="560" height="860" loading="lazy" alt="Capa do e-book A Cadeira Emocional">
+<div class="v">
+<p class="a">O livro inteiro custa menos do que uma sessão de terapia.</p>
+<p class="p"><small>R$</small>37</p>
+</div>
+<div class="r">
+<a class="bt comprar" id="bt3" href="https://pay.hotmart.com/C101941978I">Comprar o livro</a>
+<p class="d">Pagamento único, no Pix, no cartão ou no boleto, pela Hotmart. Se você ler e achar que não era para você, peça o dinheiro de volta em até 7 dias.</p>
+<ul><li>E-book em PDF, com 77 páginas</li><li>Perguntas e exercícios em cada capítulo</li><li>Chega no seu e-mail assim que o pagamento é aprovado</li><li>Para ler no celular, no tablet ou no computador</li></ul>
+</div>
+</div>
+</section>
+
+<style>
 .ind .fo{display:flex;align-items:end;justify-content:space-between;gap:20px}
 .ind .fo h2{font-size:clamp(32px,8vw,46px)}
 .ind .fo div{display:none;gap:8px}
@@ -245,36 +274,6 @@ section{padding:78px var(--g)}
 <ul><li>O que eu chamava de amor era carência.</li><li>O que eu chamava de lealdade era medo de ficar só.</li><li>O que eu chamava de força para insistir era falta de coragem para encerrar.</li></ul>
 <p>Por isso resolvi pôr tudo em um livro só.</p>
 <p class="n"><b>Vithor Forces, terapeuta</b>Pós-graduado em Psicanálise, Psicologia Clínica, Logoterapia, Neurociências do Comportamento e Psicologia Positiva.</p>
-</div>
-</section>
-
-<style>
-.of{color:#fff;background:linear-gradient(#5f2712b8,#5f271299),url(livro-arq/couro-terra.webp) center/cover var(--barro2)}
-.of h2{max-width:13em}
-.of img{width:min(66vw,290px);height:auto;margin:34px auto 6px}
-.of .a{margin:26px 0 20px;font:italic clamp(26px,7vw,34px)/1.12 "Titulo",Georgia,serif;text-wrap:balance}
-.of .p{font:clamp(88px,25vw,132px)/.86 "Titulo",Georgia,serif;letter-spacing:-.03em}
-.of .p small{font-size:.42em;vertical-align:.72em;margin-right:.12em;letter-spacing:0}
-.of .d{margin-top:14px;font-size:20px}
-.of ul{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid #ffffff52}
-.of li{padding:11px 0;border-bottom:1px solid #ffffff52;line-height:1.35}
-.of .bt{width:100%;margin-top:28px;background:var(--creme);color:var(--tinta)}
-.of .bt:hover{background:#fff}
-.of .g{margin-top:16px;font-size:18px;line-height:1.42;text-wrap:pretty}
-@media(min-width:801px){.of .c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:72px;align-items:center;margin-top:44px}.of img{width:min(100%,400px);margin:0 auto}}
-</style>
-<section class="of" id="oferta">
-<h2>Comece pelo capítulo que mais parece com a sua história.</h2>
-<div class="c">
-<img src="livro-arq/livro.webp" width="560" height="860" loading="lazy" alt="Capa do e-book A Cadeira Emocional">
-<div>
-<p class="a">O livro inteiro custa menos do que uma sessão de terapia.</p>
-<p class="p"><small>R$</small>37</p>
-<p class="d">Pagamento único, no Pix, no cartão ou no boleto, pela Hotmart.</p>
-<ul><li>E-book em PDF, com 77 páginas</li><li>Perguntas e exercícios em cada capítulo</li><li>Chega no seu e-mail assim que o pagamento é aprovado</li><li>Para ler no celular, no tablet ou no computador</li></ul>
-<a class="bt comprar" id="bt3" href="https://pay.hotmart.com/C101941978I">Comprar o livro</a>
-<p class="g">Se você ler e achar que não era para você, peça o dinheiro de volta em até 7 dias.</p>
-</div>
 </div>
 </section>
 
@@ -382,10 +381,10 @@ const olhos=new IntersectionObserver(es=>{for(const e of es){clearTimeout(relogi
 for(const q in trechos){const e=document.querySelector(q);e.dataset.leu=trechos[q];olhos.observe(e)}
 setTimeout(()=>{if(document.visibilityState==='visible')leitura('Ficou10s')},10000);
 
-// ---------- barra de baixo: aparece depois do que o livro tem, sem preço; quem já viu a oferta passa a ver o preço nela. Some onde já existe botão de comprar ----------
+// ---------- barra de baixo: aparece para quem já passou da oferta, com o preço que já foi visto. Some onde já existe botão de comprar ----------
 const barra=document.getElementById('barra');let pedido=false;
 const lugar=id=>document.getElementById(id).getBoundingClientRect(),aVista=id=>{const r=lugar(id);return r.bottom>0&&r.top<innerHeight},passou=id=>lugar(id).bottom<=0;
-function arruma(){pedido=false;barra.classList.toggle('on',(passou('bt2')||viuPreco)&&!aVista('bt1')&&!aVista('bt2')&&!aVista('bt3')&&!aVista('bt4')&&(!aVista('oferta')||passou('bt3')))}
+function arruma(){pedido=false;barra.classList.toggle('on',(passou('oferta')||viuPreco)&&!aVista('bt1')&&!aVista('bt3')&&!aVista('bt4')&&(!aVista('oferta')||passou('bt3')))}
 const pede=()=>{if(!pedido){pedido=true;requestAnimationFrame(arruma)}};
 addEventListener('scroll',pede,{passive:true});addEventListener('resize',pede);pede();
 
