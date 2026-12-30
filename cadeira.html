@@ -48,20 +48,19 @@ section{padding:78px var(--g)}
 <body>
 
 <style>
-.heroi{--ab:min(54vw,30svh);position:relative;background:var(--tinta);color:#fff;overflow:hidden;text-align:center}
-.heroi picture{position:absolute;inset:0 0 auto;height:calc(var(--ab) + 17vw)}
-.heroi picture::after{content:"";position:absolute;inset:0;background:linear-gradient(#17140F00 26%,#17140F2e 42%,#17140F85 57%,#17140Fd9 72%,var(--tinta) 90%)}
-.heroi img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
-.heroi .t{position:relative;padding:var(--ab) 12px 22px}
-.heroi h1{font:clamp(52px,16.3vw,96px)/.96 "Capa","Titulo",Georgia,serif;letter-spacing:-.012em;text-transform:uppercase}
-.heroi h1 span{display:block;margin-bottom:.16em;font-size:.302em;line-height:1.18;letter-spacing:.035em;white-space:nowrap}
-.heroi h1 b{display:block;font-weight:inherit;color:var(--brasa)}
-.heroi p{margin:12px auto 0;max-width:22em;padding:0 6px;color:var(--claro);line-height:1.34;text-wrap:balance}
+.heroi{--l:min(94vw,48svh);position:relative;background:radial-gradient(circle at 50% calc(var(--l)*.34),#45260F,#2A1A0E calc(var(--l)*.42),#17140F00 calc(var(--l)*.86)) 0 0/100% calc(var(--l)*1.02) no-repeat var(--tinta);color:#fff;overflow:hidden;text-align:center}
+.heroi::before{content:"";position:absolute;inset:calc(var(--l)*.5) 0 auto;height:calc(var(--l)*.54);background:linear-gradient(#17140F00,#17140Fb8 52%,var(--tinta) 86%)}
+.heroi img{position:relative;display:block;width:var(--l);height:auto;margin:0 auto}
+.heroi .t{position:relative;margin-top:calc(var(--l)*-.088);padding:0 10px 20px}
+.heroi h1{font:clamp(52px,16vw,96px)/.985 "Capa","Titulo",Georgia,serif;letter-spacing:-.012em;text-transform:uppercase;color:#fff}
+.heroi h1 span{display:block;margin-bottom:.5em;font-size:.243em;line-height:1;letter-spacing:.022em;white-space:nowrap;color:var(--brasa)}
+.heroi p{margin:9px auto 0;max-width:22em;padding:0 6px;color:var(--claro);line-height:1.34;text-wrap:balance}
 .heroi p b{font:1em/1.34 "Forte","Texto",Georgia,serif;color:#fff}
 @media(min-width:801px){
-.heroi{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;padding-left:var(--g);height:min(84svh,800px);text-align:left}
-.heroi .t{padding:0 30px 0 0}.heroi h1{font-size:min(112px,7.6vw)}.heroi h1 span{font-size:.31em}.heroi p{margin:24px 0 0;padding:0;max-width:24em;font-size:23px;text-wrap:pretty}
-.heroi picture{position:static;order:2;align-self:stretch;height:min(84svh,800px)}.heroi picture::after{content:none}.heroi img{object-position:50% 6%}
+.heroi{--l:min(84svh,800px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;padding-left:var(--g);height:var(--l);text-align:left;background:radial-gradient(circle at 76% 40%,#45260F,#2A1A0E calc(var(--l)*.36),#17140F00 calc(var(--l)*.84)) var(--tinta)}
+.heroi::before{inset:auto 0 0;height:34%;background:linear-gradient(#17140F00,var(--tinta))}
+.heroi .t{margin:0;padding:0 20px 0 0}.heroi h1{font-size:min(116px,7.9vw)}.heroi p{margin:24px 0 0;padding:0;max-width:24em;font-size:23px;text-wrap:pretty}
+.heroi img{order:2;width:auto;height:min(80svh,770px);margin:auto auto 0}
 }
 strong{font-family:"Forte","Texto",Georgia,serif;font-weight:400}
 .des strong,.cad strong,.aut strong,.fim strong,.of strong{color:#fff}
@@ -70,17 +69,17 @@ strong{font-family:"Forte","Texto",Georgia,serif;font-weight:400}
 .of .a strong{font:inherit;color:#FFC78F}
 </style>
 <header class="heroi" id="topo">
-<picture><source media="(min-width:801px)" srcset="livro-arq/capa.webp" width="1080" height="1350"><img src="livro-arq/capa-m.webp" width="900" height="717" fetchpriority="high" alt="A cadeira de couro preto e prata da capa do livro, diante de uma parede terracota"></picture>
+<img src="livro-arq/trono-livro.webp" width="860" height="796" fetchpriority="high" alt="O livro A Cadeira Emocional, de Vithor Forces, apoiado em um trono de couro preto com entalhes de prata">
 <div class="t">
-<h1><span>Como evitar, diagnosticar<br>e curar</span>Relações <b>tóxicas</b></h1>
+<h1><span>Como evitar, diagnosticar e curar</span>Relações tóxicas</h1>
 <p>Nem sempre tem grito. <b>Às vezes, é só você pisando em ovos, sem saber dizer por quê.</b></p>
 </div>
 </header>
 
 <style>
 .sin{padding-top:0}
-.sin h2{margin:0 calc(var(--g)*-1);padding:15px var(--g) 16px;background:var(--barro);color:#fff;font:clamp(27px,7.2vw,36px)/1.05 "Titulo",Georgia,serif;letter-spacing:-.005em}
-.sin h2 small{display:block;margin-top:5px;font:17px/1.2 "Texto",Georgia,serif;letter-spacing:0;color:#FFE3D3}
+.sin h2{padding:22px 0 12px;border-bottom:1px solid var(--areia);font:clamp(32px,8.6vw,46px)/1 "Titulo",Georgia,serif;letter-spacing:-.012em}.sin h2 b{font-weight:inherit;color:var(--abobora)}
+.sin h2 small{display:block;margin-top:7px;font:17px/1.2 "Texto",Georgia,serif;letter-spacing:0;color:var(--mudo)}
 .sin summary b{display:block;font-weight:inherit;color:var(--abobora)}
 .sin details{border-bottom:1px solid var(--areia)}
 .sin summary{position:relative;padding:21px 46px 21px 0;font:italic clamp(27px,7.2vw,38px)/1.12 "Titulo",Georgia,serif;text-wrap:balance;cursor:pointer;list-style:none}
@@ -99,10 +98,10 @@ strong{font-family:"Forte","Texto",Georgia,serif;font-weight:400}
 .sin .v{margin-top:46px;font:clamp(38px,10vw,60px)/1 "Titulo",Georgia,serif;letter-spacing:-.012em;text-wrap:balance}
 .sin .w{margin-top:18px;max-width:27em;text-wrap:pretty}
 .sin .f .bt{margin-top:24px}
-@media(min-width:801px){.sin{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:80px;padding-top:0}.sin h2{grid-column:1/-1;margin-bottom:26px;padding-block:22px 24px}.sin .f{align-self:end}.sin summary b{display:inline}}
+@media(min-width:801px){.sin{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);column-gap:80px;padding-top:0}.sin h2{grid-column:1/-1;margin-bottom:12px;padding-block:52px 22px;border:0}.sin .f{align-self:end}.sin summary b{display:inline}}
 </style>
 <section class="sin papel" id="sinais">
-<h2>Para reler nos dias difíceis<small>12 frases do livro A Cadeira Emocional</small></h2>
+<h2>Para reler <b>nos dias difíceis</b><small>12 frases do livro A Cadeira Emocional</small></h2>
 <div>
 <div class="l">
 <details open><summary>Os sinais não gritam. <b>Sussurram.</b></summary><p>Por isso demora tanto para perceber. <strong>Não foi ingenuidade sua.</strong><small>Está no capítulo 3</small></p></details>
