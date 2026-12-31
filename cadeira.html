@@ -356,6 +356,8 @@ for(const a of $('.comprar')){const u=new URL(a.href);new URLSearchParams(locati
 const PIXEL='1715933853568892',livro={content_name:'A Cadeira Emocional',content_ids:['C101941978I'],content_type:'product',value:37,currency:'BRL'},mt=document.getElementById('med-texto');
 let medir=true,viuPreco=false;try{medir=localStorage.getItem('medicao')!=='0'}catch{}
 const conta=(...a)=>{if(medir&&window.fbq)fbq('track',...a)};
+// de que rede a pessoa veio: a Meta escreve utm_source=fb ou ig no link do anúncio. Conta em separado quem entrou, ficou, leu as frases, viu o preço e tocou em comprar
+const de=new URLSearchParams(location.search).get('utm_source'),rede=de==='fb'?'Face':de==='ig'?'Insta':'',daRede=n=>{if(rede&&medir&&window.fbq)fbq('trackCustom',rede+n)};
 function liga(){
   if(window.fbq)fbq('consent','grant');
   else{
@@ -374,17 +376,18 @@ function escolhe(v){
   if(v)liga();else{if(window.fbq)fbq('consent','revoke');semClique()}
   mostra();
 }
-for(const a of $('.comprar'))a.addEventListener('click',()=>conta('AddToCart',livro));
-const preco=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){viuPreco=true;document.getElementById('barra').classList.add('preco');conta('ViewContent',livro);preco.disconnect()}},{threshold:.5});
+for(const a of $('.comprar'))a.addEventListener('click',()=>{conta('AddToCart',livro);daRede('Comprar')});
+const preco=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){viuPreco=true;document.getElementById('barra').classList.add('preco');conta('ViewContent',livro);daRede('Preco');preco.disconnect()}},{threshold:.5});
 preco.observe(document.querySelector('.of .p'));
 if(medir)liga();else semClique();
 mostra();
+daRede('Entrou');
 
 // ---------- até onde a pessoa leu: um aviso por trecho, uma vez por visita, só se o trecho ficou parado na tela. Com o preço e o toque em comprar, dá a escada inteira ----------
 const leitura=n=>{if(medir&&window.fbq)fbq('trackCustom',n)},trechos={'.sin details:last-child':'Leu1Frases','.des ul':'Leu2Nomes','.cad .b':'Leu3Cadeira','#livro h3':'Leu4Livro','.aut .t':'Leu5Autor'},relogio=new Map;
-const olhos=new IntersectionObserver(es=>{for(const e of es){clearTimeout(relogio.get(e.target));if(e.isIntersecting)relogio.set(e.target,setTimeout(()=>{leitura(e.target.dataset.leu);olhos.unobserve(e.target)},700))}},{threshold:.2});
+const olhos=new IntersectionObserver(es=>{for(const e of es){clearTimeout(relogio.get(e.target));if(e.isIntersecting)relogio.set(e.target,setTimeout(()=>{leitura(e.target.dataset.leu);if(e.target.dataset.leu==='Leu1Frases')daRede('Frases');olhos.unobserve(e.target)},700))}},{threshold:.2});
 for(const q in trechos){const e=document.querySelector(q);e.dataset.leu=trechos[q];olhos.observe(e)}
-setTimeout(()=>{if(document.visibilityState==='visible')leitura('Ficou10s')},10000);
+setTimeout(()=>{if(document.visibilityState==='visible'){leitura('Ficou10s');daRede('Ficou')}},10000);
 // primeira frase aberta pela pessoa: some a dica e conta uma vez
 const lista=document.querySelector('.sin .l');lista.addEventListener('click',e=>{if(e.target.closest('summary')&&!lista.classList.contains('ja')){lista.classList.add('ja');leitura('AbriuFrase')}});
 
