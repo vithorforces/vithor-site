@@ -357,8 +357,8 @@ const PIXEL='1715933853568892',livro={content_name:'A Cadeira Emocional',content
 let medir=true,viuPreco=false;try{medir=localStorage.getItem('medicao')!=='0'}catch{}
 const conta=(...a)=>{if(medir&&window.fbq)fbq('track',...a)};
 // de que rede a pessoa veio: a Meta escreve utm_source=fb ou ig no link do anúncio. Conta em separado quem entrou, ficou, leu as frases, viu o preço e tocou em comprar
-// O anúncio de teste de 45 a 65+ usa o link sck=face45 e conta à parte, com T45 na frente, para não misturar com o de 25 a 44
-const qs=new URLSearchParams(location.search),de=qs.get('utm_source'),rede=(qs.get('sck')==='face45'?'T45':'')+(de==='fb'?'Face':de==='ig'?'Insta':''),daRede=n=>{if(rede&&medir&&window.fbq)fbq('trackCustom',rede+n)};
+// Os anúncios do Meta Business contam à parte pela etiqueta do link: face45 (45 a 65+) vira T45 e face25 (25 a 44) vira T25
+const qs=new URLSearchParams(location.search),de=qs.get('utm_source'),sck=qs.get('sck'),rede=(sck==='face45'?'T45':sck==='face25'?'T25':'')+(de==='fb'?'Face':de==='ig'?'Insta':''),daRede=n=>{if(rede&&medir&&window.fbq)fbq('trackCustom',rede+n)};
 function liga(){
   if(window.fbq)fbq('consent','grant');
   else{
