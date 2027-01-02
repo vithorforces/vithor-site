@@ -109,8 +109,9 @@ strong{font-family:"Forte","Texto",Georgia,serif;font-weight:400}
 .of img{width:100%;height:auto}
 .of .r{grid-column:1/-1}
 .of .a{margin-bottom:14px;font:italic clamp(23px,6.2vw,34px)/1.1 "Titulo",Georgia,serif;text-wrap:balance}
-.of .p{font:clamp(84px,24vw,132px)/.86 "Titulo",Georgia,serif;letter-spacing:-.03em}
-.of .p small{font-size:.42em;vertical-align:.72em;margin-right:.12em;letter-spacing:0}
+.of .de{margin-bottom:10px;line-height:1.25}.of .de span{white-space:nowrap}.of .de s{text-decoration-thickness:1.5px}
+.of .p{font:clamp(72px,21vw,124px)/.86 "Titulo",Georgia,serif;font-feature-settings:"lnum";letter-spacing:-.03em;white-space:nowrap}
+.of .p small{font-size:.38em;vertical-align:.8em;margin-right:.12em;letter-spacing:0}.of .p .ct{margin:0 0 0 .04em}
 .of .bt{width:100%;margin-top:22px;background:var(--creme);color:var(--tinta)}
 .of .bt:hover{background:#fff}
 .of .d{margin-top:13px;font-size:18px;line-height:1.38}.of .d strong{display:block}
@@ -125,7 +126,8 @@ strong{font-family:"Forte","Texto",Georgia,serif;font-weight:400}
 <img src="livro-arq/livro.webp" width="560" height="860" loading="lazy" alt="Capa do e-book A Cadeira Emocional">
 <div class="v">
 <p class="a">O livro inteiro custa <strong>menos do que uma sessão de terapia.</strong></p>
-<p class="p"><small>R$</small>37</p>
+<p class="de"><strong>Preço de lançamento:</strong> <span>de <s>R$&nbsp;37</s> por</span></p>
+<p class="p"><small>R$</small>29<small class="ct">,90</small></p>
 </div>
 <div class="r">
 <a class="bt comprar" id="bt3" href="https://pay.hotmart.com/C101941978I">Comprar o livro</a>
@@ -265,7 +267,10 @@ footer button{padding:0;border:0;background:none;color:var(--claro);font:inherit
 .barra{position:fixed;z-index:5;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(16px,var(--g)) calc(10px + env(safe-area-inset-bottom,0px));background:var(--tinta);border-top:1px solid #453E31;color:var(--claro);visibility:hidden;transform:translateY(100%);transition:transform .22s,visibility .22s}
 .barra.on{visibility:visible;transform:none}
 .barra p{line-height:1.15;font-size:17px;color:var(--claro2)}
-.barra b{display:block;font:30px/1 "Titulo",Georgia,serif;color:var(--claro)}
+.barra b{display:block;font:clamp(25px,7.5vw,30px)/1 "Titulo",Georgia,serif;font-feature-settings:"lnum";white-space:nowrap;color:var(--claro)}
+.barra s{margin-left:.1em;font-size:.62em;color:var(--claro2)}
+@media(max-width:385px){.barra{gap:10px;padding-inline:16px}.barra .bt{padding:0 14px;font-size:17px}}
+@media(max-width:345px){.barra s{display:none}}
 .barra .bt{min-height:50px;padding:0 22px;white-space:nowrap}
 </style>
 <footer>
@@ -274,7 +279,7 @@ footer button{padding:0;border:0;background:none;color:var(--claro);font:inherit
 <p>Se na sua relação existe agressão ou ameaça, ligue 190. Para orientação, 180, gratuito e 24 horas.</p>
 <p id="med-texto"></p>
 </footer>
-<div class="barra" id="barra"><p><b>R$&nbsp;37</b>e-book em PDF</p><a class="bt comprar" href="https://pay.hotmart.com/C101941978I">Comprar o livro</a></div>
+<div class="barra" id="barra"><p><b>R$&nbsp;29,90 <s>R$&nbsp;37</s></b>e-book em PDF</p><a class="bt comprar" href="https://pay.hotmart.com/C101941978I">Comprar o livro</a></div>
 
 <script>
 {
@@ -283,7 +288,7 @@ const $=(s,p=document)=>[...p.querySelectorAll(s)];
 for(const a of $('.comprar')){const u=new URL(a.href);new URLSearchParams(location.search).forEach((v,k)=>{if(/^(utm_|src$|sck$|fbclid$)/.test(k))u.searchParams.set(k,v)});a.href=u}
 
 // ---------- pixel da Meta: ligado por padrão, com aviso e botão de desligar no rodapé. Conta a visita, quem chega no preço e quem toca em comprar; o pagamento e a venda quem conta é o pixel dentro da Hotmart ----------
-const PIXEL='1715933853568892',livro={content_name:'A Cadeira Emocional',content_ids:['C101941978I'],content_type:'product',value:37,currency:'BRL'},mt=document.getElementById('med-texto');
+const PIXEL='1715933853568892',livro={content_name:'A Cadeira Emocional',content_ids:['C101941978I'],content_type:'product',value:29.9,currency:'BRL'},mt=document.getElementById('med-texto');
 let medir=true,viuPreco=false;try{medir=localStorage.getItem('medicao')!=='0'}catch{}
 const conta=(...a)=>{if(medir&&window.fbq)fbq('track',...a)};
 // de que rede a pessoa veio: a Meta escreve utm_source=fb ou ig no link do anúncio. Conta em separado quem entrou, ficou, leu as frases, viu o preço e tocou em comprar
